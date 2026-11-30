@@ -6,9 +6,13 @@ class_name BaseEnemy
 @export var StartingRoom: int = 7
 @export var MovingPath: Dictionary
 @export var MoveTimerMax: float = 3.5
+@export var Name: String = "Base"
+
+var Images: Dictionary = {}
 
 var AIlevel: int
 var MapPosition: int
+var MapRoomName: String
 
 var Map: Node2D
 var Game: Node2D
@@ -23,10 +27,27 @@ func _ready():
 	GetMapData()
 	
 	timer.start(MoveTimerMax)
-	print(MapPosition)
+	print(MapPosition, " ", MapPosition)
+
+var HasSetup: bool = false
+func _process(_d: float):
+	if HasSetup:
+		CheckActions()
+
+func CheckActions():
+	if MapRoomName == "Kitchen Camera" or "Kitchen" in Map.RoomData[MapRoomName]["Objects"]:
+		if Map.CurrentLocation == MapPosition and Map.KitchenDoorShined:
+			MapPosition = StartingRoom
+			print("dsafds<gdfhdasdf")
+	
+	if MapRoomName == "Kitchen Door" or "Kitchen Door" in Map.RoomData[MapRoomName]["Objects"]:
+		if Map.CurrentLocation == MapPosition and Map.KitchenDoorShined:
+			Game.Jumpscare(Name)
 
 func Setup():
 	MapPosition = StartingRoom
+	MapRoomName = Map.Locations[str(MapPosition)]["Name"]
+	HasSetup = true
 
 func GetMapData():
 	pass
@@ -41,7 +62,8 @@ func MoveTimer():
 		
 		var goto: String = options.pick_random()
 		MapPosition = int(goto)
-		print(MapPosition)
+		MapRoomName = Map.Locations[goto]["Name"]
+		print(MapPosition, " ", MapRoomName)
 		
 		timer.start(MoveTimerMax)
 	else:
@@ -53,6 +75,7 @@ func MoveTimer():
 		
 		var goto: String = options.pick_random()
 		MapPosition = int(goto)
-		print(MapPosition)
+		MapRoomName = Map.Locations[goto]["Name"]
+		print(MapPosition, " ", MapRoomName)
 		
 		timer.start(MoveTimerMax)

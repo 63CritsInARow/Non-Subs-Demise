@@ -41,7 +41,7 @@ func DictionarySetup():
 	},
 	"Kitchen Door": {
 		"Type": "Room",
-		"Objects": ["ShortHallway", "Kitchen"], #I lowk dunno what to put here lol
+		"Objects": ["ShortHallway", "Kitchen", "Kitchen Door"], #I lowk dunno what to put here lol
 		"LeadsTo": {
 			"1": ["Main", Vector2(0, 280), 180, Vector2(436, 67), ["Dow", 350]],
 			"4": ["Bathroom", Vector2(-500, 0), -90, Vector2(436, 67), ["Lef", 700]],
@@ -60,38 +60,38 @@ func DictionarySetup():
 	} ######
 	Locations = {
 		"1": {
-		"Name": "Main", 
-		"Image": Texture2D,
-	},
-	"2": {
-		"Name": "Behind",
-		"Image": Texture2D,
-	},
-	"3": {
-		"Name": "Window",
-		"Image": Texture2D,
-		"WndwBrght": load("res://Objects/Maps/Apartment/Sprites/WindowBG.png"),
-		"WndwClose": load("res://Objects/Maps/Apartment/Sprites/WindowClose.png"),
-	},
-	"4": {
-		"Name": "Bathroom",
-		"Image": Texture2D,
-		"Clsd": load("res://Objects/Maps/Apartment/Sprites/BathroomBG.png")
-	},
-	"5": {
-		"Name": "Kitchen Door",
-		"Image": Texture2D,
-		"DoorClsd": load("res://Objects/Maps/Apartment/Sprites/KitchenDoor.png"),
-		"DoorBG": load("res://Objects/Maps/Apartment/Sprites/KitchenBG.png"),
-	},
-	"6": {
-		"Name": "Kitchen Camera",
-		"Image": Texture2D,
-	},
-	"7": {
-		"Name": "Hallway Camera",
-		"Image": Texture2D,
-	},
+			"Name": "Main", 
+			"Image": Texture2D,
+		},
+		"2": {
+			"Name": "Behind",
+			"Image": Texture2D,
+		},
+		"3": {
+			"Name": "Window",
+			"Image": Texture2D,
+			"WndwBrght": load("res://Objects/Maps/Apartment/Sprites/WindowBG.png"),
+			"WndwClose": load("res://Objects/Maps/Apartment/Sprites/WindowClose.png"),
+		},
+		"4": {
+			"Name": "Bathroom",
+			"Image": Texture2D,
+			"Clsd": load("res://Objects/Maps/Apartment/Sprites/BathroomBG.png")
+		},
+		"5": {
+			"Name": "Kitchen Door",
+			"Image": Texture2D,
+			"DoorClsd": load("res://Objects/Maps/Apartment/Sprites/KitchenDoor.png"),
+			"DoorBG": load("res://Objects/Maps/Apartment/Sprites/KitchenBG.png"),
+		},
+		"6": {
+			"Name": "Kitchen Camera",
+			"Image": Texture2D,
+		},
+		"7": {
+			"Name": "Hallway Camera",
+			"Image": Texture2D,
+		},
 	} ######
 	Limits = {
 		"Y+": 0,

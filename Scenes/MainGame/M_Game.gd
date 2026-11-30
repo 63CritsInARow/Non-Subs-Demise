@@ -18,8 +18,8 @@ var EnemyLocation: Dictionary = {}
 
 func _ready():
 	LoadMap()
-	LoadEnemies()
 	LoadPlayer()
+	LoadEnemies()
 	Map.Player = Player
 	NightLabel.text = "Night: " + str(NightN)
 
