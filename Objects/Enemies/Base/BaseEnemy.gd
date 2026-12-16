@@ -42,7 +42,7 @@ func CheckActions():
 	
 	if MapRoomName == "Kitchen Door" or "Kitchen Door" in Map.RoomData[MapRoomName]["Objects"]:
 		if Map.CurrentLocation == MapPosition and Map.KitchenDoorShined:
-			Game.Jumpscare(Name)
+			Game.Jumpscare()
 
 func Setup():
 	MapPosition = StartingRoom

@@ -75,3 +75,6 @@ func HudUpdate():
 	TimerLabel.text = "Timer: " + str(NTimer)
 	HourLabel.text = "Hour: " + str(Hour)
 	PowerLabel.text = "Power: " + str(Player.Power)
+
+func Jumpscare():
+	print("ded")
