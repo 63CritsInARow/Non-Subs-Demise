@@ -76,5 +76,7 @@ func HudUpdate():
 	HourLabel.text = "Hour: " + str(Hour)
 	PowerLabel.text = "Power: " + str(Player.Power)
 
+var GameOver: bool = false
 func Jumpscare():
+	GameOver = true
 	print("ded")
